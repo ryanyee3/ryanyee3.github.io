@@ -14,4 +14,4 @@ Download the journal version of the paper [here](https://www.degruyter.com/docum
 
 **Recommended Citation:**
 Yee, R and Deshpande, S.K. (2023). "Evaluating plate discipline in Major League Baseball with Bayesian Additive Regression Trees"
- *"Journal of Quantitative Analysis in Sports*. \\
+ *Journal of Quantitative Analysis in Sports*.
