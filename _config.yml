@@ -1,138 +1,106 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog, values
-# which you are expected to set up once and rarely edit after that. If you find
-# yourself editing this file very often, consider using Jekyll's data files
-# feature for the data you need to update frequently.
-#
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# 'bundle exec jekyll serve'. If you change this file, please restart the server process.
+# # Hexo Configuration
+# ## Docs: https://hexo.io/docs/configuration.html
+# ## Source: https://github.com/hexojs/hexo/
 
-# Site settings
-# These are used to personalize your new site. If you look in the HTML files,
-# you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
-# You can create any custom variable you would like, and they will be accessible
-# in the templates via {{ site.myvariable }}.
-title: "Ryan Yee"
-title_separator: "|"
-# subtitle: "PhD. Candidate"
-name: "Ryan Yee"
-email: "ryee2@wisc.edu"
-description: >- # this means to ignore newlines until "baseurl:"
-  The personal website of Ryan Yee, PhD. candidate at the University of Wisconsin--Madison.
-locale: "en-US"
-url: "https://ryanyee3.github.io"
-# baseurl: "/home/" # see https://byparker.com/blog/2014/clearing-up-confusion-around-baseurl/
-logo: "images/ryanyee_headshot.png"
-og_image: "images/ryanyee_headshot.png"
-twitter_username: ryanyee98
-github_username: ryanyee3
-search: false
+# Site
+title: Ryan Yee
+subtitle: ''
+description: 
+  Ph.D. candidate in the Department of Statistics at The University of Wisconsin — Madison. 
+  Advised by Professor [Sameer Deshpande](https://skdeshpande91.github.io).
+keywords:
+author: Ryan Yee
+language: en
+timezone: ''
 
-include:
-  - _pages
+# # URL
+# ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
+# url: http://example.com
+# permalink: :year/:month/:day/:title/
+# permalink_defaults:
+# pretty_urls:
+#   trailing_index: true # Set to false to remove trailing 'index.html' from permalinks
+#   trailing_html: true # Set to false to remove trailing '.html' from permalinks
 
-# Build settings
-markdown: kramdown
-remote_theme: mmistakes/minimal-mistakes
-minimal_mistakes_skin: default
-# Outputting
-permalink: /about/
-# permalink: /:categories/:title/
-# paginate: 5 # amount of posts to show
-# paginate_path: /page:num/
-timezone: America/Chicago # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+# # Directory
+# source_dir: source
+# public_dir: public
+# tag_dir: tags
+# archive_dir: archives
+# category_dir: categories
+# code_dir: downloads/code
+# i18n_dir: :lang
+# skip_render:
 
+# # Writing
+# new_post_name: :title.md # File name of new posts
+# default_layout: post
+# titlecase: false # Transform title into titlecase
+# external_link:
+#   enable: true # Open external links in new tab
+#   field: site # Apply to the whole site
+#   exclude: ''
+# filename_case: 0
+# render_drafts: false
+# post_asset_folder: false
+# relative_link: false
+# future: true
+# syntax_highlighter: highlight.js
+# highlight:
+#   line_number: true
+#   auto_detect: false
+#   tab_replace: ''
+#   wrap: true
+#   hljs: false
+# prismjs:
+#   preprocess: true
+#   line_number: true
+#   tab_replace: ''
 
+# # Home page setting
+# # path: Root path for your blogs index page. (default = '')
+# # per_page: Posts displayed per page. (0 = disable pagination)
+# # order_by: Posts order. (Order by date descending by default)
+# index_generator:
+#   path: ''
+#   per_page: 10
+#   order_by: -date
 
-# Exclude from processing.
-# The following items will not be processed, by default. Create a custom list
-# to override the default setting.
+# # Category & Tag
+# default_category: uncategorized
+# category_map:
+# tag_map:
+
+# # Metadata elements
+# ## https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta
+# meta_generator: true
+
+# # Date / Time format
+# ## Hexo uses Moment.js to parse and display date
+# ## You can customize the date format as defined in
+# ## http://momentjs.com/docs/#/displaying/format/
+# date_format: YYYY-MM-DD
+# time_format: HH:mm:ss
+# ## updated_option supports 'mtime', 'date', 'empty'
+# updated_option: 'mtime'
+
+# # Pagination
+# ## Set per_page to 0 to disable pagination
+# per_page: 10
+# pagination_dir: page
+
+# # Include / Exclude file(s)
+# ## include:/exclude: options only apply to the 'source/' folder
+# include:
 # exclude:
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+# ignore:
 
-# Plugins (previously gems:)
-plugins:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jemoji
-  - jekyll-include-cache
+# Extensions
+## Plugins: https://hexo.io/plugins/
+## Themes: https://hexo.io/themes/
+theme: cactus
 
-author:
-  name   : "Ryan Yee"
-  avatar : "/images/ryanyee_headshot.png"
-  bio    : "Statistics PhD. Candidate at the University of Wisconsin--Madision"
-  location: "Madison, WI"
-  links:
-    - label: "Website"
-      icon: "fas fa-fw fa-link"
-      url: "https://ryanyee3.github.io/"
-    - label: "Twitter"
-      icon: "fab fa-fw fa-twitter-square"
-      url: "https://twitter.com/ryanyee98"
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/ryanyee3"
-
-footer:
-  links:
-    - label: "Twitter"
-      icon: "fab fa-fw fa-twitter-square"
-      url: "https://twitter.com/ryanyee98"
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/ryanyee3"
-
-defaults:
-  # _pages
-  - scope:
-      path: "_pages"
-      type: pages
-    values:
-      layout: single
-      author_profile: true
-  # _teaching
-  - scope:
-      path: ""
-      type: teaching
-    values:
-      layout: single
-      author_profile: true
-      read_time: false
-      comments: true
-      share: true
-      related: true
-  # _research
-  - scope:
-      path: ""
-      type: research
-    values:
-      layout: single
-      author_profile: true
-      read_time: false
-      comments: true
-      share: true
-      related: true
-
-# category_archive:
-#   type: liquid
-#   path: /categories/
-# tag_archive:
-#   type: liquid
-#   path: /tags/
-
-collections:
-  teaching:
-    output: true
-    permalink: /:collection/:path/
-  research:
-    output: true
-    permalink: /:collection/:path/
+# # Deployment
+# ## Docs: https://hexo.io/docs/one-command-deployment
+# deploy:
+#   type: ''
