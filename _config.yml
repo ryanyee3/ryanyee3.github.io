@@ -100,7 +100,9 @@ timezone: ''
 ## Themes: https://hexo.io/themes/
 theme: cactus
 
-# # Deployment
-# ## Docs: https://hexo.io/docs/one-command-deployment
-# deploy:
-#   type: ''
+# Deployment
+## Docs: https://hexo.io/docs/one-command-deployment
+deploy:
+  type: git
+  repo: https://github.com/ryanyee3/ryanyee3.github.io
+  branch: master
