@@ -150,10 +150,17 @@ export function createSite(root, content, drawings, options = {}) {
   // QPAUSE: how long the names hold before each turns into its question pill. QFADE: the name-to-pill crossfade.
   // QREST: the pill sits in place before it moves. QMOVE: the pill's trip to its line. The halves' lines start as the pills land.
   // NAMEAT: the names pop up while line 1 is still drawing (700 to 1200).
-  const NAMEAT = 900, QPAUSE = 300, QFADE = 170, QREST = 250, QMOVE = 400, MORPH = QFADE + QREST + QMOVE, HOLD = QPAUSE + MORPH - 250, T0 = { root: 0 }, branchAt = {}, lineAt = { root: [700, 500] }, fillAt = {}, askAt = {};
-  for (const c of top) { T0[c] = 1150; askAt[c] = 1150 + QPAUSE; branchAt[c] = [700, 500]; if (kids(c)) lineAt[c] = [1400 + HOLD + 150 * sideOf(c), 450]; }
-  for (const c of categories) { const j = Math.max(0, sideOf(c)); fillAt[c] = 1800 + HOLD + 150 * j; if (!(c in T0)) { T0[c] = fillAt[c]; branchAt[c] = [1400 + HOLD + 150 * j, 450]; } }
-  const LAST = Math.max(1150, ...Object.values(fillAt)), END = LAST * SLOW + 1700;
+  // Phones (the stacked layout) hide the names and pills, so there the leaves follow nodes 2 and 3 without waiting for them.
+  const NAMEAT = 900, QPAUSE = 300, QFADE = 170, QREST = 250, QMOVE = 400, MORPH = QFADE + QREST + QMOVE, T0 = {}, branchAt = {}, lineAt = {}, fillAt = {}, askAt = {};
+  let LAST = 0, END = 0;
+  function schedule() {
+    const HOLD = stacked.matches ? -200 : QPAUSE + MORPH - 250; // -200: the leaf branches start right after nodes 2 and 3 pop (1150)
+    for (const o of [T0, branchAt, lineAt, fillAt, askAt]) for (const k in o) delete o[k];
+    T0.root = 0; lineAt.root = [700, 500];
+    for (const c of top) { T0[c] = 1150; askAt[c] = 1150 + QPAUSE; branchAt[c] = [700, 500]; if (kids(c)) lineAt[c] = [1400 + HOLD + 150 * sideOf(c), 450]; }
+    for (const c of categories) { const j = Math.max(0, sideOf(c)); fillAt[c] = 1800 + HOLD + 150 * j; if (!(c in T0)) { T0[c] = fillAt[c]; branchAt[c] = [1400 + HOLD + 150 * j, 450]; } }
+    LAST = Math.max(1150, ...Object.values(fillAt)); END = LAST * SLOW + 1700;
+  }
   const busy = () => dp !== null || sp !== null || landing !== 'gone';
   // Everything the frame at clock `dp` needs. Back-out easing makes the nodes and questions pop.
   function stage() {
@@ -168,7 +175,7 @@ export function createSite(root, content, drawings, options = {}) {
   function grow(off = 0) {
     const resting = hover; settle(); go({ sel: 'root', view: 'tree', cap: FULL }, true); hover = resting; // the layout is the same, so keep where the pointer is
     if (reduce.matches) { paint(); return; }
-    seeded = off > 0;
+    seeded = off > 0; schedule();
     for (const c of categories) progress[c] = 0;
     const t0 = performance.now() - off; dp = off; paint();
     stageRaf = requestAnimationFrame(function step(t) { dp = t - t0; if (dp >= END) { dp = null; stageRaf = 0; paint(); return; } paint(); stageRaf = requestAnimationFrame(step); });
@@ -199,7 +206,7 @@ export function createSite(root, content, drawings, options = {}) {
     const keys = !!e && e.detail === 0;
     if (reduce.matches) { setLanding('gone'); open({ sel: 'root' }, true); if (keys) nodes.root.el.focus({ preventScroll: true }); return; }
     const b = explore.getBoundingClientRect(); // before anything on the landing moves
-    blank(); setLanding('closing');
+    schedule(); blank(); setLanding('closing');
     timers.push(setTimeout(() => setLanding('closing fading'), 850), setTimeout(() => { setLanding('gone'); if (keys) nodes.root.el.focus({ preventScroll: true }); else if (land.contains(document.activeElement)) document.activeElement.blur(); }, 1250));
     const box = shell.getBoundingClientRect(), r = nodes.root.mark.getBoundingClientRect(), q = chips.root?.getBoundingClientRect();
     if (!b.width || !r.width) { timers.push(setTimeout(() => grow(), 1150)); return; }
@@ -292,7 +299,7 @@ export function createSite(root, content, drawings, options = {}) {
   }
 
   /* Oblique splits: each split line turns about its middle, and every region becomes the polygon left between the lines. */
-  const stacked = matchMedia('(max-width: 1180px)');
+  const stacked = matchMedia('(max-width: 1180px)'); schedule();
   const side = (p, a, b) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
   function cut(poly, a, b, sign) {
     const out = [];
