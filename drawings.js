@@ -1,0 +1,10 @@
+import d0 from './animations/diagonal-cuts.js';
+import d1 from './animations/education.js';
+import d2 from './animations/expected-points.js';
+import d3 from './animations/experience.js';
+import d4 from './animations/projects.js';
+import d5 from './animations/publications.js';
+import d6 from './animations/role-overview.js';
+import d7 from './animations/smooth-curves.js';
+import d8 from './animations/swing-or-take.js';
+export const drawings = { 'diagonal-cuts': d0, 'education': d1, 'expected-points': d2, 'experience': d3, 'projects': d4, 'publications': d5, 'role-overview': d6, 'smooth-curves': d7, 'swing-or-take': d8 };
