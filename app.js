@@ -80,12 +80,16 @@ export function createSite(root, content, drawings, options = {}) {
   root.replaceChildren(shell);
   // A desktop window shorter than the 900px design shows the whole page scaled down to fit, as the design was drawn,
   // rather than cutting off its bottom. Down to 72%; below that the page scrolls.
+  // Phones, and any window too small for the tree, get the stacked layout (the same query as in styles.css).
+  // Anything bigger gets the tree, shrunk to fit when the window is under 1180 x 900.
+  const stacked = matchMedia('(max-width: 819px), (max-height: 559px)');
   let zoom = 1;
+  const height = () => Math.max(900, window.innerHeight / zoom); // in layout pixels, so a shrunk page still fills the window
   function fit() {
-    zoom = innerWidth > 1180 && innerHeight < 900 ? Math.max(0.72, innerHeight / 900) : 1;
+    zoom = stacked.matches ? 1 : Math.min(innerWidth < 1180 ? innerWidth / 1180 : 1, innerHeight < 900 ? Math.max(0.72, innerHeight / 900) : 1);
     const on = zoom < 1;
     Object.assign(shell.style, { transform: on ? `scale(${zoom})` : '', transformOrigin: on ? '0 0' : '', width: on ? innerWidth / zoom + 'px' : '' });
-    Object.assign(root.style, { height: on ? 900 * zoom + 'px' : '', overflow: on ? 'hidden' : '' });
+    Object.assign(root.style, { height: on ? height() * zoom + 'px' : '', overflow: on ? 'hidden' : '' });
   }
   fit();
 
@@ -93,7 +97,7 @@ export function createSite(root, content, drawings, options = {}) {
   for (const id of ids) {
     const over = { onmouseenter: () => setHover(id), onmouseleave: () => setHover(null, id) };
     const mark = h('span', { class: 'mark' }), label = h('span', { class: 'label' }, S[id].title);
-    const b = h('button', { type: 'button', class: 'node', id: 'node-' + id, onpointerdown: press(id), onclick: e => pick(id, e), ...over }, mark, label);
+    const b = h('button', { type: 'button', class: 'node', id: 'node-' + id, onpointerdown: press(id), onclick: e => { pick(id, e); reveal(id); }, ...over }, mark, label);
     nodes[id] = { el: b, mark, label }; nav.append(b);
     const inner = h('div', { class: 'inner' }), art = svg({ class: 'ambient', viewBox: '-6 -6 532 192', 'aria-hidden': 'true' }, 'guide', 'dots', 'line'), feature = h('div', { class: 'feature' });
     const body = h('div', { class: 'body' }, inner, art, feature), t = h('section', { 'data-id': id, class: 'tile c-' + S[id].color + (dark(id) ? ' dark' : ''), ...over }, body);
@@ -105,7 +109,6 @@ export function createSite(root, content, drawings, options = {}) {
   map.append(growLines, switcher);
 
   /* ---------- state ---------- */
-  const height = () => Math.max(900, window.innerHeight);
   const ease = t => t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
   const mix = (a, b, e) => a + (b - a) * e;
   function current() {
@@ -129,6 +132,16 @@ export function createSite(root, content, drawings, options = {}) {
     cancelAnimationFrame(stageRaf); cancelAnimationFrame(flyRaf); stageRaf = flyRaf = 0; dp = sp = null; seeded = false; seedBtn.hidden = seedQ.hidden = true;
   }
   function changed() { options.onChange?.({ sel: state.sel, view: state.view }); }
+  // In the stacked layout the tree sits above the regions, so a tree node takes you down to what it opened:
+  // its own region, or else the first region inside it.
+  // Regions above it can still be folding up, so it aims again once the move has finished.
+  function reveal(id, again) {
+    if (!stacked.matches || state.sel !== id) return;
+    const shown = [...map.querySelectorAll('.tile:not(.off)')], el = shown.find(t => t.dataset.id === id) || shown.find(t => anc[t.dataset.id]?.includes(id));
+    if (!el || (again && Math.abs(el.getBoundingClientRect().top - 12) < 2)) return;
+    el.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+    if (!again) setTimeout(() => reveal(id, true), MOVE + 80);
+  }
   function pick(id, e) {
     if (e && pressed && pressed.id === id && e.timeStamp - pressed.at < 1500) { pressed = null; return; } // already answered on press
     settle(); go({ sel: id, cap: FULL }); changed();
@@ -299,7 +312,7 @@ export function createSite(root, content, drawings, options = {}) {
   }
 
   /* Oblique splits: each split line turns about its middle, and every region becomes the polygon left between the lines. */
-  const stacked = matchMedia('(max-width: 1180px)'); schedule();
+  schedule();
   const side = (p, a, b) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
   function cut(poly, a, b, sign) {
     const out = [];
