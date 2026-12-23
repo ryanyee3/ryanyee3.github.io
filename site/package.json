@@ -1,0 +1,11 @@
+{
+  "name": "ryanyee-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node serve.mjs",
+    "build": "node build.mjs",
+    "check": "node build.mjs --strict",
+    "edit": "node editor.mjs"
+  }
+}

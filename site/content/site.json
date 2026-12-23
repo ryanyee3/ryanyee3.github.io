@@ -1,0 +1,317 @@
+{
+  "site": {
+    "name": "Ryan Yee",
+    "tagline": "Building interpretable and scalable machine learning frameworks for complex data",
+    "url": "https://ryanyee3.github.io",
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/ryanyee3"
+      },
+      {
+        "label": "Google Scholar",
+        "href": "https://scholar.google.com/citations?user=PHKOjsgAAAAJ&hl=en"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/ryanyee3/"
+      },
+      {
+        "label": "X",
+        "href": "https://x.com/ryanyee98"
+      }
+    ],
+    "opening": [
+      "Start with everything I’ve done. Each dot is a paper, project, job, degree or course.",
+      "Ask a question. The answer splits the page in two.",
+      "Then ask another, one piece at a time.",
+      "Page navigation mimics a decision tree, the building block of the models I study. Each numbered question splits the space in two. Pick a region to grow a branch."
+    ]
+  },
+  "sections": {
+    "root": {
+      "title": "Everything I’ve done",
+      "color": "paper",
+      "question": "Research or experience?",
+      "answers": [
+        "Research",
+        "Experience"
+      ],
+      "children": [
+        "research",
+        "career"
+      ],
+      "share": 0.76
+    },
+    "methods": {
+      "title": "Methods",
+      "color": "green",
+      "summary": "Bayesian additive regression trees (BART) and its extensions",
+      "animation": "publications",
+      "question": "New to BART?",
+      "answers": [
+        "Yes",
+        "No"
+      ],
+      "children": [
+        "how-bart-works",
+        "new-trees"
+      ]
+    },
+    "smooth-curves": {
+      "title": "Trees with smooth outputs",
+      "color": "green-light",
+      "summary": "ridgeBART replaces the steps with smooth curves, and still scales.",
+      "body": "Standard decision trees make predictions with a constant scalar within each leaf. ridgeBART predicts with a function resembling a small neural network in each leaf, so outputs are piecewise-smooth. Our sampling algorithm scales orders of magnitude better than competing methods.",
+      "links": [
+        {
+          "label": "Preprint, 2024",
+          "href": "https://arxiv.org/abs/2411.07984"
+        },
+        {
+          "label": "Code",
+          "href": "https://github.com/ryanyee3/ridgeBART"
+        }
+      ],
+      "animation": "smooth-curves",
+      "award": "ASA section on Bayesian statistical science student paper competition winner (2025)"
+    },
+    "diagonal-cuts": {
+      "title": "Trees with multivariate decision rules",
+      "color": "green",
+      "summary": "Oblique BART splits on combinations of features, not one at a time.",
+      "body": "Standard decision trees draw decision rules along a single covariate. Oblique BART splits on combinations of features, so its cuts can be angled. Oblique BART is competitive with standard tree methods, and much better on problems with oblique geometry.",
+      "links": [
+        {
+          "label": "TMLR, 2025",
+          "href": "https://openreview.net/forum?id=l4Qnj4tHBx"
+        },
+        {
+          "label": "Code",
+          "href": "https://github.com/paulhnguyen/obliqueBART"
+        }
+      ],
+      "animation": "diagonal-cuts"
+    },
+    "swing-or-take": {
+      "title": "Measuring plate discipline",
+      "color": "amber",
+      "summary": "Evaluating the swing decisions of professional baseball players.",
+      "body": "For each pitch, we weigh the chance of a called strike, the chance of contact and the runs likely to follow. The result is a swing or take decision, with a measure of confidence.",
+      "links": [
+        {
+          "label": "JQAS, 2023",
+          "href": "https://www.degruyter.com/document/doi/10.1515/jqas-2023-0048/html"
+        },
+        {
+          "label": "Code",
+          "href": "https://github.com/ryanyee3/plate_discipline_code"
+        },
+        {
+          "label": "Talk",
+          "href": "https://www.youtube.com/watch?v=Fb-GHNnaA60"
+        },
+        {
+          "label": "App",
+          "href": "https://ryanyee3.shinyapps.io/batter_evaluation_app/"
+        }
+      ],
+      "animation": "swing-or-take"
+    },
+    "expected-points": {
+      "title": "Bringing statistical rigor to game-state valuation models",
+      "color": "amber-light",
+      "summary": "Expected points models that account for uncertainty.",
+      "body": "Expected points shapes how football teams judge players and make in-game decisions. We show where machine learning estimates go wrong, then build models that handle selection bias, overfitting and uncertainty.",
+      "links": [
+        {
+          "label": "Preprint, 2024",
+          "href": "https://arxiv.org/abs/2409.04889"
+        }
+      ],
+      "animation": "expected-points"
+    },
+    "how-bart-works": {
+      "title": "Intro to BART",
+      "color": "green-light",
+      "summary": "Bayesian additive regression trees (BART) is an ensemble-based method that achieves high predictive accuracy and calibrated uncertainty quantification through posterior sampling from a full generative model.",
+      "body": "Bayesian additive regression trees (BART) is an ensemble-based method that achieves high predictive accuracy and calibrated uncertainty quantification through posterior sampling from a full generative model.",
+      "demo": "bart"
+    },
+    "background": {
+      "title": "Background",
+      "color": "grey",
+      "summary": "Where I’ve worked and studied.",
+      "animation": "education",
+      "question": "On the job or on campus?",
+      "answers": [
+        "Job",
+        "Campus"
+      ],
+      "children": [
+        "earlier-roles",
+        "education"
+      ]
+    },
+    "current-role": {
+      "title": "Current Role",
+      "color": "sky",
+      "summary": "Data Scientist @ Stripe",
+      "animation": "experience",
+      "question": "Overview or details?",
+      "answers": [
+        "Overview",
+        "Details"
+      ],
+      "children": [
+        "role-overview",
+        "stripe-work"
+      ]
+    },
+    "earlier-roles": {
+      "title": "Earlier roles",
+      "color": "grey",
+      "entries": [
+        {
+          "lead": "Citibank, 2020–2021.",
+          "text": "Investment Banking Analyst. Modeled M&A and capital markets deals and presented findings to executives."
+        },
+        {
+          "lead": "HBK Investments, 2018.",
+          "text": "Quantitative Risk Intern. Built an option-exercise alert system and researched volatility and equity risk."
+        }
+      ]
+    },
+    "education": {
+      "title": "Education",
+      "color": "grey-light",
+      "entries": [
+        {
+          "lead": "University of Wisconsin–Madison.",
+          "text": "Ph.D., Statistics 2026. M.S., Statistics, 2023."
+        },
+        {
+          "lead": "Southern Methodist University.",
+          "text": "B.S., Statistics and B.B.A., Finance, 2020. Phi Beta Kappa."
+        }
+      ],
+      "summary": ""
+    },
+    "research": {
+      "title": "Research",
+      "color": "green",
+      "question": "Methods or applications?",
+      "answers": [
+        "Methods",
+        "Applications"
+      ],
+      "children": [
+        "methods",
+        "applications"
+      ],
+      "share": 0.66
+    },
+    "new-trees": {
+      "title": "New kinds of tree",
+      "color": "green-light",
+      "summary": "New kinds of regression tree.",
+      "question": "Smooth fits or angled cuts?",
+      "answers": [
+        "Smooth",
+        "Angled"
+      ],
+      "children": [
+        "smooth-curves",
+        "diagonal-cuts"
+      ]
+    },
+    "applications": {
+      "title": "Applications",
+      "color": "amber",
+      "summary": "Sports decisions and injury recovery.",
+      "animation": "projects",
+      "question": "Game decisions or athlete health?",
+      "answers": [
+        "Game decisions",
+        "Athlete health"
+      ],
+      "children": [
+        "game-decisions",
+        "acl-recovery"
+      ]
+    },
+    "game-decisions": {
+      "title": "Game decisions",
+      "color": "amber",
+      "summary": "Better decisions in baseball and football.",
+      "question": "Baseball or football?",
+      "answers": [
+        "Baseball",
+        "Football"
+      ],
+      "children": [
+        "swing-or-take",
+        "expected-points"
+      ]
+    },
+    "acl-recovery": {
+      "title": "Individualized forecasting of ACLR recovery timelines",
+      "color": "amber-light",
+      "summary": "Forecasting each athlete’s strength recovery after ACL surgery, with how sure we are.",
+      "body": "With sports medicine researchers, we forecast how quadriceps strength returns after ACL reconstruction, from 66 Division I athletes. The forecasts sharpen with each new assessment and show when an athlete is likely to reach return-to-play targets.",
+      "links": [
+        {
+          "label": "Sports Health, 2026",
+          "href": "https://doi.org/10.1177/19417381261429467"
+        }
+      ]
+    },
+    "career": {
+      "title": "Experience",
+      "color": "sky",
+      "question": "Now or before?",
+      "answers": [
+        "Now",
+        "Before"
+      ],
+      "children": [
+        "current-role",
+        "background"
+      ],
+      "share": 0.4
+    },
+    "role-overview": {
+      "title": "Overview",
+      "color": "sky-light",
+      "summary": "I am a Data Scientist on the Growth Platform team at Stripe.",
+      "body": "I am a Data Scientist on the Growth Platform team at Stripe. Our team is responsible for driving new and existing user growth, primarily from self-serve users, through targeted marketing.\n\nThe Growth Platform team owns personalization and targeting systems, platformized capabilities to enable product teams, and horizontal prediction models with broad applications. \n\nMy work focuses on ML, experimentation, metrics, and tooling.",
+      "animation": "role-overview"
+    },
+    "stripe-work": {
+      "title": "What I work on",
+      "color": "sky",
+      "summary": "Metrics, tooling, machine learning and experimentation.",
+      "question": "Metrics or ML?",
+      "answers": [
+        "Metrics",
+        "ML"
+      ],
+      "children": [
+        "metrics-tooling",
+        "ml-experimentation"
+      ]
+    },
+    "metrics-tooling": {
+      "title": "Metrics & tooling",
+      "color": "sky",
+      "summary": "Developing new metrics and analysis platforms",
+      "body": "I developed a new framework for estimating the value of an impression on our targeting platform that is used to evaluate the effectiveness of messages at the product, marketer, and copy grain. These metrics enable the team to identify under-performing messages and address their deficiencies, leading to overall improvements in platform health.\n\nI also develop tooling for self-serve analysis of growth metrics. These tools enable rapid iteration on exploratory analyses and is structured to empower agents to perform deep dives when necessary."
+    },
+    "ml-experimentation": {
+      "title": "ML & experimentation",
+      "color": "sky-light",
+      "summary": "Implementing self-improving experimentation loops inside existing ML frameworks.",
+      "body": "I implemented a Bayesian optimization module to automatically optimizes our targeting model's reward function.\n\nThe module predicts how new weights would affect outcomes using a Gaussian process, proposes the set of weights that is most likely to improve on the current weights, and tests the new set of weights on a subset of users. Once data is collected on the new set of weights the ship decision is made and the data is incorporated into the model to select a next candidate set of weights.\n\nThis experimentation loop has improved our engagement metrics by ~1% so far. It has also influenced prioritization of more granular tracking of user milestones so more variables can be incorporated into the reward function."
+    }
+  }
+}

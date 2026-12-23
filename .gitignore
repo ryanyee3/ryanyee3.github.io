@@ -1,8 +1,11 @@
 .DS_Store
 Thumbs.db
-db.json
 *.log
 node_modules/
-public/
-.deploy*/
-_multiconfig.yml
+
+# The old Hexo site, kept for reference. Nothing builds or deploys it.
+hexo/db.json
+hexo/public/
+hexo/.deploy*/
+hexo/_multiconfig.yml
+hexo/source/teaching/.Rhistory

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Interpreting residual plots · Ryan Yee</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..750&display=swap"><link rel="stylesheet" href="/styles.css">
+<style>body{background:var(--paper)}.plain p{margin-top:16px}.plain img{display:block;max-width:100%;height:auto;margin-top:16px}pre{overflow-x:auto;margin:16px 0 0;padding:16px;background:var(--grey-light);font-size:15px;line-height:1.5}</style></head>
+<body><main class="plain"><p><a href="/#/teaching">Ryan Yee</a></p><h1 style="margin-top:24px;font-size:48px">Interpreting residual plots</h1><p>Interpreting residual plots from linear regression can be difficult to
+learn because it is more of an art than a skill. Let’s walk through some
+examples where we generate data that violates an assumption in linear
+regression and see what the residual plots look like. By the end, we
+should have an idea of the common residual patterns to look for and what
+assumptions they might violate.</p>
+<pre><code class="language-r">library(tidyverse)
+library(modelr)
+</code></pre>
+<h2>Introduction</h2>
+<p>We often refer to residual plots to check that our assumptions are
+reasonable when performing linear regression. First, let’s look at an
+example where all of our assumptions are met, so we have a baseline for
+comparison.</p>
+<pre><code class="language-r">## define some plotting functions
+
+plot_lm = function(data) {
+  return(
+    data %&gt;%
+      ggplot(aes(x, y)) +
+      geom_point() +
+      geom_smooth(method = &quot;lm&quot;, se = FALSE, formula = &quot;y ~ x&quot;)
+  )
+}
+
+plot_resid = function(data) {
+  return(
+    data %&gt;%
+      ggplot(aes(x, resid)) +
+      geom_point() +
+      geom_hline(yintercept = 0, color = &quot;red&quot;, linetype = &quot;dashed&quot;)
+  )
+}
+</code></pre>
+<pre><code class="language-r">## draw x&#39;s uniformally over interval [0, 10]
+x = runif(100, min = 0, max = 10)
+
+## assign y&#39;s as linear function of x&#39;s with some noise that depends on the value of x
+y = x + rnorm(100)
+
+correct_assumptions = tibble(x, y)
+plot_lm(correct_assumptions)
+</code></pre>
+<p><img src="/images/correct_assumptions_lm-1.png" alt="Scatterplot with a fitted line: correct assumptions" loading="lazy"></p>
+<p>In this example, all of our assumptions are met: the observations are
+independent, the relationship between the variables is linear, the error
+follows a normal distribution and the error has the same variance for
+each observation. Let’s see what the residual plot looks like.</p>
+<pre><code class="language-r">correct_assumptions_lm = lm(y ~ x, data = correct_assumptions)
+
+correct_assumptions %&gt;%
+  add_residuals(correct_assumptions_lm) %&gt;%
+  plot_resid()
+</code></pre>
+<p><img src="/images/correct_assumptions_resid-1.png" alt="Residual plot: correct assumptions" loading="lazy"></p>
+<p>Next, we will demonstrate what residuals look like when these
+assumptions are not met.</p>
+<h2>Equal Variance</h2>
+<p>Let’s create some data where the equal variance assumption is violated.</p>
+<pre><code class="language-r">## draw x&#39;s uniformally over interval [0, 10]
+x = runif(100, min = 0, max = 10)
+
+## assign y&#39;s as linear function of x&#39;s with some noise that depends on the value of x
+y = x + x*rnorm(100)
+
+uneq_var = tibble(x, y)
+plot_lm(uneq_var)
+</code></pre>
+<p><img src="/images/uneq_var-1.png" alt="Scatterplot with a fitted line: uneq var" loading="lazy"></p>
+<p>Now, we fit a linear model with this data and look at the residuals.</p>
+<pre><code class="language-r">uneq_var_lm = lm(y ~ x, data = uneq_var)
+
+uneq_var %&gt;%
+  add_residuals(uneq_var_lm) %&gt;%
+  plot_resid()
+</code></pre>
+<p><img src="/images/uneq_var_resid-1.png" alt="Residual plot: uneq var" loading="lazy"></p>
+<p>We can clearly see that the residuals around <i>x=0</i> are much less
+dispersed than the residuals around <i>x=10</i>. When the equal variance
+assumption is violated, we typically see a “funnel” shape to the
+residuals.</p>
+<h2>Normal Error</h2>
+<p>Let’s create some data where the normal error assumption is violated.</p>
+<pre><code class="language-r">## we will use the same x&#39;s as before
+
+## assign y&#39;s as linear function of x&#39;s with uniform error
+y = x + runif(100, min = -5, max = 5)
+
+unif_err = tibble(x, y)
+plot_lm(unif_err)
+</code></pre>
+<p><img src="/images/unif_err-1.png" alt="Scatterplot with a fitted line: unif err" loading="lazy"></p>
+<p>Now, we fit a linear model with this data and look at the residuals.</p>
+<pre><code class="language-r">unif_err_lm = lm(y ~ x, data = unif_err)
+
+unif_err %&gt;%
+  add_residuals(unif_err_lm) %&gt;%
+  plot_resid()
+</code></pre>
+<p><img src="/images/unif_err_resid-1.png" alt="Residual plot: unif err" loading="lazy"></p>
+<p>This is what the error looks like with uniform error. Let’s also look at
+a more extreme example where we either have error 1 or -1.</p>
+<pre><code class="language-r">## use the same x&#39;s as before
+
+## assign y&#39;s as linear function of x&#39;s with error of -1 or 1
+y = x + rbinom(10, 1, .5) * 2 -1
+
+binom_err = tibble(x, y)
+plot_lm(binom_err)
+</code></pre>
+<p><img src="/images/binom_err-1.png" alt="Scatterplot with a fitted line: binom err" loading="lazy"></p>
+<pre><code class="language-r">binom_err_lm = lm(y ~ x, data = binom_err)
+
+binom_err %&gt;%
+  add_residuals(binom_err_lm) %&gt;%
+  plot_resid()
+</code></pre>
+<p><img src="/images/binom_err_resid-1.png" alt="Residual plot: binom err" loading="lazy"></p>
+<p>Now we can see the error is definitely not normally distributed. If it
+were, there would be more observations close to 0.</p>
+<h2>Independence</h2>
+<p>It is not always possible to determine if the independence assumption
+isn’t met by looking at residual plots. However, we will show one
+example where we can.</p>
+<pre><code class="language-r">## create some normal error
+error = rnorm(100)
+
+## create data frame where we add normal error to x&#39;s
+add_error = tibble(x, y = x + error)
+
+## create data frame where we subtract normal error to x&#39;s
+subtract_error = tibble(x, y = x - error)
+
+## combine these data frames. Note that we used each x twice so we do not have independent observations
+dependent = bind_rows(add_error, subtract_error)
+plot_lm(dependent)
+</code></pre>
+<p><img src="/images/dependent-1.png" alt="Scatterplot with a fitted line: dependent" loading="lazy"></p>
+<p>Now let’s look at the residuals.</p>
+<pre><code class="language-r">dependent_lm = lm(y ~ x, data = dependent)
+
+dependent %&gt;%
+  add_residuals(dependent_lm) %&gt;%
+  plot_resid()
+</code></pre>
+<p><img src="/images/dependent_resid-1.png" alt="Residual plot: dependent" loading="lazy"></p>
+<p>Note that the error is symmetrical about zero.</p>
+<h2>Nonlinearity</h2>
+<p>Finally, we’ll make some data where the relationship is not linear.</p>
+<pre><code class="language-r">## use the same x&#39;s as before
+
+## assign y&#39;s as quadratic function of x&#39;s with normal error
+y = x^2 + rnorm(100)
+
+non_lin = tibble(x, y)
+plot_lm(non_lin)
+</code></pre>
+<p><img src="/images/non_lin-1.png" alt="Scatterplot with a fitted line: non lin" loading="lazy"></p>
+<p>Now let’s look at the residuals.</p>
+<pre><code class="language-r">non_lin_lm = lm(y ~ x, data = non_lin)
+
+non_lin %&gt;%
+  add_residuals(non_lin_lm) %&gt;%
+  plot_resid()
+</code></pre>
+<p><img src="/images/non_lin_resid-1.png" alt="Residual plot: non lin" loading="lazy"></p>
+<p>As we can see, the residuals follow a very clear quadratic pattern.</p>
+</main></body></html>

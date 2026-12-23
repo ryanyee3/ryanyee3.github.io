@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="editor-token" content="%TOKEN%">
+<title>Site editor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..750&display=swap">
+<link rel="stylesheet" href="/editor/editor.css">
+</head>
+<body>
+<header class="top">
+  <span class="brand">Site editor</span>
+  <span class="status" role="status" id="status">Loading…</span>
+  <span class="grow"></span>
+  <button type="button" class="button" id="add">Add a section</button>
+  <button type="button" class="button" id="save" title="Your edits also save as you type (Cmd+S)">Save</button>
+  <button type="button" class="button solid" id="publish">Review and publish</button>
+</header>
+<div class="body">
+  <nav class="outline" id="outline" aria-label="Sections"></nav>
+  <section class="panel" id="panel" aria-label="Edit section"></section>
+  <main class="preview" aria-label="Preview">
+    <h2>Preview</h2>
+    <div class="frame" id="desk"><iframe title="Preview of the site on a computer" id="deskFrame"></iframe></div>
+    <div class="row">
+      <div class="col"><h3>Folded</h3><div class="folded" id="folded"></div></div>
+      <div class="col phone"><h3>On a phone</h3><div class="frame" id="phone"><iframe title="Preview of the site on a phone" id="phoneFrame"></iframe></div></div>
+    </div>
+  </main>
+</div>
+<div id="dialog"></div>
+<script type="module" src="/editor/editor.js"></script>
+</body>
+</html>
