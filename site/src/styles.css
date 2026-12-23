@@ -103,13 +103,13 @@ h1 { margin-bottom: 12px; font-size: 60px; line-height: 1; letter-spacing: -0.03
 .plain { max-width: 720px; margin: 0 auto; padding: 48px 28px; background: var(--paper); } .plain h2 { margin-top: 40px; } .plain h3 { margin-top: 20px; }
 
 /* Below desktop width the regions stack in tree order. */
-@media (max-width: 1180px) {
+@media (max-width: 819px), (max-height: 559px) {
   .shell { flex-direction: column; min-height: 0; } .side { display: contents; } .contact { order: 3; }
   .map { flex: none; height: auto !important; }
   .tile { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important; margin-top: 6px; }
   .off, .chip, .cuts, .grow-lines { display: none; }
   .tile > .body { position: static; width: auto !important; height: auto !important; }
-  .tile { clip-path: none !important; }
+  .tile { clip-path: none !important; scroll-margin-top: 12px; }
   .inner, .inner.page { padding: 40px 28px 48px; } .beside .text { max-width: 36em; }
   .ambient { position: static; width: calc(100% - 56px) !important; height: 110px !important; margin: -24px 28px 28px; }
   .feature { position: relative; left: auto; right: auto; bottom: auto; margin: 0 28px 28px; }
@@ -182,7 +182,7 @@ h1 { margin-bottom: 12px; font-size: 60px; line-height: 1; letter-spacing: -0.03
   /* A region in the bottom-right corner keeps clear of the switch. */
   .tile.corner .inner { padding-bottom: 144px; } .tile.corner .inner.page { padding-bottom: 168px; } .tile.corner .feature { bottom: 136px; }
 }
-@media (max-width: 1180px) {
+@media (max-width: 819px), (max-height: 559px) {
   .switch { position: fixed; right: 12px; bottom: 12px; }
   .land { position: fixed; width: 100% !important; padding: 24px; }
   .land.open .land-top { margin-top: 48px; } .land.open h1 { font-size: 60px; } .land.open .land-tag { font-size: 24px; max-width: none; }
