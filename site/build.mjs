@@ -104,7 +104,7 @@ const head = (title, site, extra = '') => `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-${extra}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${extra}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..750&display=swap">
 <link rel="stylesheet" href="/styles.css">
@@ -126,7 +126,7 @@ export async function build({ strict = false, out = new URL('dist/', here), cont
   await writeFile(new URL('drawings.js', out), names.map((n, i) => `import d${i} from './animations/${n}.js';`).join('\n') + `\nexport const drawings = { ${names.map((n, i) => `'${n}': d${i}`).join(', ')} };\n`);
 
   const meta = `<meta name="description" content="${esc(site.tagline)}">
-<meta property="og:title" content="${esc(site.name)}"><meta property="og:description" content="${esc(site.tagline)}"><meta property="og:type" content="website"><meta property="og:url" content="${esc(site.url)}">
+<meta property="og:title" content="${esc(site.name)}"><meta property="og:description" content="${esc(site.tagline)}"><meta property="og:type" content="website"><meta property="og:url" content="${esc(site.url)}"><meta property="og:image" content="${esc(site.url.replace(/\/$/, ''))}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${esc(site.url)}/">
 `;
   await writeFile(new URL('index.html', out), `${head(site.name, site, meta)}
